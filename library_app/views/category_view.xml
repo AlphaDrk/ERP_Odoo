@@ -1,0 +1,41 @@
+<odoo>
+  <record id="view_form_book_category" model="ir.ui.view">
+    <field name="name">Book Category Form</field>
+    <field name="model">library.book.category</field>
+    <field name="arch" type="xml">
+      <form string="Book Category">
+        <sheet>
+          <group>
+            <field name="name"/>
+            <field name="parent_id"/>
+            <field name="highlighted_id"/>
+          </group>
+          <group string="Subcategories">
+            <field name="child_ids" nolabel="1">
+              <list>
+                <field name="name"/>
+              </list>
+            </field>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_list_book_category" model="ir.ui.view">
+    <field name="name">Book Category List</field>
+    <field name="model">library.book.category</field>
+    <field name="arch" type="xml">
+      <list string="Categories">
+        <field name="name"/>
+        <field name="parent_id"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_library_book_category" model="ir.actions.act_window">
+    <field name="name">Book Categories</field>
+    <field name="res_model">library.book.category</field>
+    <field name="view_mode">list,form</field>
+  </record>
+</odoo>
